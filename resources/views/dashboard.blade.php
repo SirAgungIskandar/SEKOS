@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEKOS — Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     @vite(['resources/css/dashboard.css'])
 </head>
 
@@ -100,6 +102,18 @@
                 </form>
             </section>
 
+            <section class="section map-section">
+                <div class="section-header">
+                    <div>
+                        <p class="section-eyebrow">JELAJAHI LOKASI</p>
+                        <h2 class="section-title">Lokasi kost</h2>
+                        <p class="kost-location">4G7H+W6G, Padasuka, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40531</p>
+                    </div>
+                </div>
+                <div id="kost-map" class="kost-map" role="application"
+                    aria-label="Peta interaktif lokasi kost di Padasuka, Cimahi"></div>
+            </section>
+
             <!-- REKOMENDASI KOST -->
             <section class="section">
                 <div class="section-header">
@@ -112,11 +126,21 @@
                     <a href="{{ route('dashboard') }}" class="see-all">Lihat semua kost ↗</a>
                 </div>
 
+                @php
+                    $roomPhotos = [
+                        'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80',
+                        'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80',
+                        'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
+                        'https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=80',
+                        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+                        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+                    ];
+                @endphp
                 <div class="kost-grid">
                     @forelse ($kamars as $kamar)
                         <article class="kost-card">
                             <div class="kost-media">
-                                <img src="https://plus.unsplash.com/premium_photo-1676823553207-758c7a66e9bb?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                                <img src="{{ $roomPhotos[$loop->index] }}"
                                     alt="Kamar {{ $kamar->nomor_kamar }}">
                                 <span class="badge-type">{{ ucfirst($kamar->status) }}</span>
                                 <button type="button" class="btn-bookmark" aria-label="Simpan kamar">🔖</button>
@@ -146,9 +170,27 @@
         <!-- FOOTER -->
         <footer class="footer">
             <span class="footer-brand">SEKOS / Sewa Kost</span>
-            <span class="footer-loc">Yogyakarta, Indonesia</span>
+            <span class="footer-loc">Cimahi, Jawa Barat</span>
         </footer>
     </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        const kostMap = L.map('kost-map', {
+            scrollWheelZoom: false
+        }).setView([-6.8850625, 107.528078125], 17);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(kostMap);
+
+        L.circleMarker([-6.8850625, 107.528078125], {
+            radius: 8,
+            color: '#2c1632',
+            fillColor: '#dce98a',
+            fillOpacity: 1
+        }).addTo(kostMap).bindPopup('4G7H+W6G, Padasuka, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40531');
+    </script>
 </body>
 
 </html>
